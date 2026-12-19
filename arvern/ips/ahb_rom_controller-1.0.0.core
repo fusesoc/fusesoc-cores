@@ -1,0 +1,31 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:ahb_rom_controller:1.0.0
+description: AHB-Lite ROM controller for the arvern SoC family.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+    files:
+      - ahb_rom_controller/rtl/verilog/ahb_rom_controller.v
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_rom_controller
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

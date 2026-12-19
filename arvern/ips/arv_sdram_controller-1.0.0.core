@@ -1,0 +1,45 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:arv_sdram_controller:1.0.0
+description: SDR SDRAM controller (x16, 1 or 2 chips) with 1-4 request/burst ports and an AHB-Lite port.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - arv_sdram_controller/rtl/verilog/arv_sdram_fifo.v
+      - arv_sdram_controller/rtl/verilog/arv_sdram_engine.v
+      - arv_sdram_controller/rtl/verilog/arv_sdram_regs.v
+      - arv_sdram_controller/rtl/verilog/arv_sdram_controller.v
+      - arv_sdram_controller/rtl/verilog/arv_sdram_ahb_port.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  lint_waivers:
+    files:
+      - arv_sdram_controller/sim/rtl_sim/run/waivers.vlt: {file_type: vlt}
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    filesets: [rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_sdram_controller
+
+  lint_ahb_port:
+    filesets: [rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_sdram_ahb_port
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

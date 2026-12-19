@@ -1,0 +1,55 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:apb_spi:1.0.0
+description: APB4 SPI controller (single, dual and quad lanes) with an entry FIFO and a receive FIFO.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - apb_spi/rtl/verilog/apb_spi_fifo.v
+      - apb_spi/rtl/verilog/apb_spi_core.v
+      - apb_spi/rtl/verilog/apb_spi.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  core_rtl:
+    file_type: verilogSource
+    files:
+      - apb_spi/rtl/verilog/apb_spi_core.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  lint_waivers:
+    files:
+      - apb_spi/sim/rtl_sim/run/waivers.vlt: {file_type: vlt}
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    filesets: [rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_spi
+
+  # The shift engine alone (serial clock, chip selects, serialiser,
+  # deserialiser), for an IP that reuses it without the APB wrapper
+  shift_engine:
+    filesets: [core_rtl]
+
+  lint_core:
+    filesets: [core_rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_spi_core
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

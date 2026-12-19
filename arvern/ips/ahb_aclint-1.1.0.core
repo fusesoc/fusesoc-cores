@@ -1,0 +1,37 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:ahb_aclint:1.1.0
+description: RISC-V ACLINT 1.0-rc4 AHB-Lite slave (MSWI / MTIMER + LF wake / SSWI; per-hart M+S IRQs).
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - ahb_aclint/rtl/verilog/aclint_lf_tick.v
+      - ahb_aclint/rtl/verilog/aclint_mtimer_count_lf.v
+      - ahb_aclint/rtl/verilog/aclint_mtimer_wr_shadow.v
+      - ahb_aclint/rtl/verilog/aclint_mtimer.v
+      - ahb_aclint/rtl/verilog/aclint_mswi.v
+      - ahb_aclint/rtl/verilog/aclint_sswi.v
+      - ahb_aclint/rtl/verilog/ahb_aclint.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_aclint
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

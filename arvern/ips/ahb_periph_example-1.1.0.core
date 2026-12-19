@@ -1,0 +1,31 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:ahb_periph_example:1.1.0
+description: Example AHB-Lite peripheral with mdeleg / privilege-mode handling.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - ahb_periph_example/rtl/verilog/ahb_periph_example.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_periph_example
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

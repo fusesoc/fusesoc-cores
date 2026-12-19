@@ -1,0 +1,65 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:arv_dtm:1.0.1
+description: RISC-V Debug Spec 1.0 JTAG Debug Transport Module (TAP + dtmcs/dmi + TCK<->hclk DMI CDC).
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - arv_dtm/rtl/verilog/arv_dtm_dmi_master.v
+      - arv_dtm/rtl/verilog/arv_dtm_rxfifo.v
+      - arv_dtm/rtl/verilog/arv_dtm_cmd.v
+      - arv_dtm/rtl/verilog/arv_dtm_tap.v              # Protocol-neutral TAP core (JTAG + cJTAG)
+      - arv_dtm/rtl/verilog/arv_dtm_jtag.v             # JTAG DTM toplevel
+      - arv_dtm/rtl/verilog/arv_dtm_cjtag.v            # cJTAG (IEEE 1149.7, OScan1) DTM toplevel
+      - arv_dtm/rtl/verilog/arv_dtm_uart.v             # UART DTM toplevel
+      - arv_dtm/rtl/verilog/arv_dtm_i2c.v              # I2C  DTM toplevel
+      - arv_dtm/rtl/verilog/arv_dtm.v                  # Selectable transport wrapper (DTM_TYPE, generate)
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  # One lint target per transport toplevel.
+  lint_jtag:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_dtm_jtag
+
+  lint_cjtag:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_dtm_cjtag
+
+  lint_uart:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_dtm_uart
+
+  lint_i2c:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_dtm_i2c
+
+  # Selectable transport wrapper (build-time DTM_TYPE picks JTAG/UART/I2C/cJTAG).
+  lint_wrapper:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_dtm
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

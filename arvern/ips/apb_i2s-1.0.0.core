@@ -1,0 +1,55 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:apb_i2s:1.0.0
+description: APB4 serial-audio master (I2S, left/right-justified, DSP/PCM) with transmit and receive FIFOs.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - apb_i2s/rtl/verilog/apb_i2s_fifo.v
+      - apb_i2s/rtl/verilog/apb_i2s_core.v
+      - apb_i2s/rtl/verilog/apb_i2s.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  core_rtl:
+    file_type: verilogSource
+    files:
+      - apb_i2s/rtl/verilog/apb_i2s_core.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  lint_waivers:
+    files:
+      - apb_i2s/sim/rtl_sim/run/waivers.vlt: {file_type: vlt}
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    filesets: [rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_i2s
+
+  # The shift engine alone (clock generator, serialiser, deserialiser), for an
+  # IP that reuses it without the APB wrapper
+  shift_engine:
+    filesets: [core_rtl]
+
+  lint_core:
+    filesets: [core_rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_i2s_core
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

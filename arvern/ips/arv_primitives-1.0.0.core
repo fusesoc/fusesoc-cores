@@ -1,0 +1,36 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:arv_primitives:1.0.0
+description: Technology-mappable primitives (flops, synchroniser, clock gate, gates) shared across aRVern system IPs.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - arv_primitives/rtl/verilog/arv_ipdff.v
+      - arv_primitives/rtl/verilog/arv_ipdff_sinit.v
+      - arv_primitives/rtl/verilog/arv_synchronizer.v
+      - arv_primitives/rtl/verilog/arv_cgate.v
+      - arv_primitives/rtl/verilog/arv_and.v
+      - arv_primitives/rtl/verilog/arv_or.v
+      - arv_primitives/rtl/verilog/arv_reset_gen.v
+      - arv_primitives/rtl/verilog/arv_osc_ctrl.v
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_synchronizer
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

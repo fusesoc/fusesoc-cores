@@ -1,0 +1,31 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:ahb_apb_bridge:1.0.0
+description: AHB-Lite to APB4 bridge with up to sixteen completers and a registered AHB response.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - ahb_apb_bridge/rtl/verilog/ahb_apb_bridge.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_apb_bridge
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

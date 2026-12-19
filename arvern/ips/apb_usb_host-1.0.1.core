@@ -1,0 +1,37 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:apb_usb_host:1.0.1
+description: APB4 low-speed USB host for one HID device, with hardware enumeration and raw report delivery.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - apb_usb_host/rtl/verilog/apb_usb_host_sie.v
+      - apb_usb_host/rtl/verilog/apb_usb_host_seq.v
+      - apb_usb_host/rtl/verilog/apb_usb_host.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  lint_waivers:
+    files:
+      - apb_usb_host/sim/rtl_sim/run/waivers.vlt: {file_type: vlt}
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    filesets: [rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_usb_host
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

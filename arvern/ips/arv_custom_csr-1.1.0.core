@@ -1,0 +1,33 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:arv_custom_csr:1.1.0
+description: Custom-CSR peripheral for the arvern CPU (read-only / read-write CSR primitives).
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+    files:
+      - arv_custom_csr/rtl/verilog/arv_ccsr_rdwr.v
+      - arv_custom_csr/rtl/verilog/arv_ccsr_rdonly.v
+      - arv_custom_csr/rtl/verilog/arv_custom_csr.v
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: arv_custom_csr
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

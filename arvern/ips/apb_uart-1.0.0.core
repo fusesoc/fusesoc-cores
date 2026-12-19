@@ -1,0 +1,37 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:apb_uart:1.0.0
+description: APB4 UART with transmit and receive FIFOs, a fractional baud divider and RTS/CTS flow control.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - apb_uart/rtl/verilog/apb_uart_fifo.v
+      - apb_uart/rtl/verilog/apb_uart_core.v
+      - apb_uart/rtl/verilog/apb_uart.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+  lint_waivers:
+    files:
+      - apb_uart/sim/rtl_sim/run/waivers.vlt: {file_type: vlt}
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    filesets: [rtl, lint_waivers]
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_uart
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

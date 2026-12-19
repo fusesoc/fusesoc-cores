@@ -1,0 +1,35 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:ahb_plic:1.0.2
+description: RISC-V PLIC 1.0 AHB-Lite slave (parameterizable sources / contexts, M+S delivery).
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - ahb_plic/rtl/verilog/plic_priority.v
+      - ahb_plic/rtl/verilog/plic_pending.v
+      - ahb_plic/rtl/verilog/plic_enable.v
+      - ahb_plic/rtl/verilog/plic_target.v
+      - ahb_plic/rtl/verilog/ahb_plic.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_plic
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

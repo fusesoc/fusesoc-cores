@@ -1,0 +1,59 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:ahb_interconnect:1.2.0
+description: "AHB-Lite multi-manager / multi-subordinate fabric (3 variants: generic / hiperf / fused)."
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - ahb_interconnect/rtl/verilog/ahb_default_subordinate.v
+      - ahb_interconnect/rtl/verilog/ahb_subordinate_mux.v
+      - ahb_interconnect/rtl/verilog/ahb_manager_if.v
+      - ahb_interconnect/rtl/verilog/ahb_manager_mux.v
+      - ahb_interconnect/rtl/verilog/ahb_arbiter_2m.v
+      - ahb_interconnect/rtl/verilog/ahb_fused_rom_ctrl.v
+      - ahb_interconnect/rtl/verilog/ahb_fused_sram_ctrl.v
+      - ahb_interconnect/rtl/verilog/ahb_interconnect_generic.v
+      - ahb_interconnect/rtl/verilog/ahb_interconnect_hiperf.v
+      - ahb_interconnect/rtl/verilog/ahb_interconnect_fused.v
+      - ahb_interconnect/rtl/verilog/ahb_x_split.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_interconnect_generic
+
+  lint_hiperf:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_interconnect_hiperf
+
+  lint_fused:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_interconnect_fused
+
+  lint_x_split:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: ahb_x_split
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0

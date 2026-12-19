@@ -1,0 +1,31 @@
+CAPI=2:
+
+# SPDX-License-Identifier: BSD-3-Clause
+# aRVern IP library, https://github.com/Arvern-Silicon/arvern-ips (docs: https://arvern-silicon.com)
+
+name: arvern:ips:apb_periph_example:1.0.0
+description: APB4 peripheral example -- 8 read-write and 8 read-only registers with a privilege-gated MDELEG register; the template for APB completers behind ahb_apb_bridge.
+
+filesets:
+  rtl:
+    file_type: verilogSource
+    files:
+      - apb_periph_example/rtl/verilog/apb_periph_example.v
+    depend:
+      - arvern:ips:arv_primitives:1.0.0
+
+targets:
+  default: &default
+    filesets: [rtl]
+
+  lint:
+    <<: *default
+    flow: lint
+    flow_options: {tool: verilator}
+    toplevel: apb_periph_example
+
+provider:
+  name    : github
+  user    : Arvern-Silicon
+  repo    : arvern-ips
+  version : v1.2.0
